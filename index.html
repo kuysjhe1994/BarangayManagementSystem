@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Barangay Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="text-center mb-4">
+                    <img src="https://cdn.pixabay.com/photo/2017/01/31/15/33/phillipines-2025539_960_720.png" alt="Barangay Logo" class="auth-logo">
+                    <h2 class="mb-4">Barangay Management System</h2>
+                </div>
+                <img src="https://cdn.pixabay.com/photo/2023/01/10/07/30/village-7708898_960_720.jpg" alt="Barangay Image" class="login-image rounded">
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username or Email</label>
+                        <input type="text" class="form-control" id="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Sign In</button>
+                    </div>
+                    <div class="mt-3 text-center">
+                        <small class="text-muted">Forgot password? Contact your Barangay Administrator</small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application (Hidden by default) -->
+    <div id="app-container" class="hidden">
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="javascript:void(0)">
+                    <img src="https://cdn.pixabay.com/photo/2017/01/31/15/33/phillipines-2025539_960_720.png" alt="Barangay Logo">
+                    <span>Barangay Management System</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="javascript:void(0)" id="userDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-1"></i> 
+                                <span id="user-name">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="javascript:void(0)" id="logout-btn">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid py-4">
+            <div class="row">
+                <!-- Sidebar - Only for admin -->
+                <div class="col-lg-3 mb-4" id="admin-sidebar">
+                    <div class="sidebar">
+                        <h5 class="mb-3">Admin Dashboard</h5>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="javascript:void(0)" data-page="dashboard">
+                                    <i class="fas fa-home"></i> Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)" data-page="residents">
+                                    <i class="fas fa-users"></i> Residents
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)" data-page="certificates">
+                                    <i class="fas fa-certificate"></i> Certificates
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)" data-page="blotter">
+                                    <i class="fas fa-clipboard-list"></i> Blotter Reports
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)" data-page="announcements">
+                                    <i class="fas fa-bullhorn"></i> Announcements
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sidebar - Only for residents -->
+                <div class="col-lg-3 mb-4 hidden" id="resident-sidebar">
+                    <div class="sidebar">
+                        <h5 class="mb-3">Resident Portal</h5>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="javascript:void(0)" data-page="resident-dashboard">
+                                    <i class="fas fa-home"></i> Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)" data-page="my-profile">
+                                    <i class="fas fa-user"></i> My Profile
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)" data-page="my-requests">
+                                    <i class="fas fa-file-alt"></i> My Requests
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="javascript:void(0)" data-page="view-announcements">
+                                    <i class="fas fa-bullhorn"></i> Announcements
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="col-lg-9">
+                    <!-- Admin Dashboard -->
+                    <div id="dashboard-page" class="page-content">
+                        <h2 class="mb-4">Admin Dashboard</h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="dashboard-card text-center">
+                                    <div class="icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h3 id="residents-count">--</h3>
+                                    <p class="text-muted mb-0">Registered Residents</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-card text-center">
+                                    <div class="icon">
+                                        <i class="fas fa-certificate"></i>
+                                    </div>
+                                    <h3 id="certificates-count">--</h3>
+                                    <p class="text-muted mb-0">Certificate Requests</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-card text-center">
+                                    <div class="icon">
+                                        <i class="fas fa-clipboard-list"></i>
+                                    </div>
+                                    <h3 id="blotter-count">--</h3>
+                                    <p class="text-muted mb-0">Open Blotter Cases</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-5 mb-3">Recent Certificate Requests</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="recent-certificates-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Document Type</th>
+                                        <th>Date Requested</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="text-center py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 class="mt-5 mb-3">Recent Blotter Reports</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="recent-blotter-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Complainant</th>
+                                        <th>Respondent</th>
+                                        <th>Date Filed</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="text-center py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin: Residents Page -->
+                    <div id="residents-page" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Residents Management</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addResidentModal">
+                                <i class="fas fa-plus"></i> Add Resident
+                            </button>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Search residents..." id="search-residents">
+                                        <button class="btn btn-outline-secondary" type="button"><i class="fas fa-search"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-select" id="filter-residents">
+                                        <option value="">All Residents</option>
+                                        <option value="household">By Household</option>
+                                        <option value="age">By Age</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="residents-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Address</th>
+                                        <th>Contact</th>
+                                        <th>Household ID</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6" class="text-center py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin: Certificates Page -->
+                    <div id="certificates-page" class="page-content hidden">
+                        <h2 class="mb-4">Certificate Requests</h2>
+                        
+                        <div class="form-section">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Search certificates..." id="search-certificates">
+                                        <button class="btn btn-outline-secondary" type="button"><i class="fas fa-search"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-select" id="filter-certificates">
+                                        <option value="">All Status</option>
+                                        <option value="Requested">Requested</option>
+                                        <option value="Approved">Approved</option>
+                                        <option value="Released">Released</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="certificates-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Resident</th>
+                                        <th>Document Type</th>
+                                        <th>Purpose</th>
+                                        <th>Date Requested</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6" class="text-center py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin: Blotter Reports Page -->
+                    <div id="blotter-page" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Blotter Reports</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBlotterModal">
+                                <i class="fas fa-plus"></i> Add Blotter Report
+                            </button>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Search reports..." id="search-blotter">
+                                        <button class="btn btn-outline-secondary" type="button"><i class="fas fa-search"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-select" id="filter-blotter">
+                                        <option value="">All Status</option>
+                                        <option value="Open">Open</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved">Resolved</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="blotter-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Complainant</th>
+                                        <th>Respondent</th>
+                                        <th>Incident Type</th>
+                                        <th>Date Filed</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6" class="text-center py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin: Announcements Page -->
+                    <div id="announcements-page" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Announcements</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAnnouncementModal">
+                                <i class="fas fa-plus"></i> Add Announcement
+                            </button>
+                        </div>
+
+                        <div id="announcements-list">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-3">Loading announcements...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resident: Dashboard Page -->
+                    <div id="resident-dashboard-page" class="page-content hidden">
+                        <h2 class="mb-4">Welcome to Barangay Portal</h2>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="dashboard-card">
+                                    <h4><i class="fas fa-file-alt me-2"></i> My Requests</h4>
+                                    <p>View and track your certificate requests</p>
+                                    <a href="javascript:void(0)" class="btn btn-outline-primary btn-sm" data-page="my-requests">View Requests</a>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="dashboard-card">
+                                    <h4><i class="fas fa-user me-2"></i> My Profile</h4>
+                                    <p>View and update your personal information</p>
+                                    <a href="javascript:void(0)" class="btn btn-outline-primary btn-sm" data-page="my-profile">View Profile</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-5 mb-3">Latest Announcements</h4>
+                        <div id="resident-announcements-list">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-3">Loading announcements...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resident: My Profile Page -->
+                    <div id="my-profile-page" class="page-content hidden">
+                        <h2 class="mb-4">My Profile</h2>
+                        
+                        <div class="form-section">
+                            <form id="update-profile-form">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="profile-name" readonly>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Age</label>
+                                        <input type="number" class="form-control" id="profile-age" readonly>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label class="form-label">Address</label>
+                                        <input type="text" class="form-control" id="profile-address">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Contact Number</label>
+                                        <input type="tel" class="form-control" id="profile-contact">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="profile-email">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Update Profile</button>
+                            </form>
+                        </div>
+
+                        <h4 class="mt-5 mb-3">Household Members</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="household-members-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Relationship</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="3" class="text-center py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Resident: My Requests Page -->
+                    <div id="my-requests-page" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>My Certificate Requests</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#requestCertificateModal">
+                                <i class="fas fa-plus"></i> Request Certificate
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="my-requests-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Document Type</th>
+                                        <th>Purpose</th>
+                                        <th>Date Requested</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="4" class="text-center py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Resident: View Announcements Page -->
+                    <div id="view-announcements-page" class="page-content hidden">
+                        <h2 class="mb-4">Barangay Announcements</h2>
+                        
+                        <div id="resident-view-announcements">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-3">Loading announcements...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Resident Modal -->
+    <div class="modal fade" id="addResidentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Resident</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-resident-form">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Age</label>
+                                <input type="number" class="form-control" name="age" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" name="address" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Contact Number</label>
+                                <input type="tel" class="form-control" name="contact" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" name="email">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Household ID</label>
+                                <input type="text" class="form-control" name="householdId">
+                                <small class="text-muted">Leave blank to create new household</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Create Resident Account</label>
+                                <div class="form-check form-switch mt-2">
+                                    <input class="form-check-input" type="checkbox" name="createAccount" id="createAccountSwitch">
+                                    <label class="form-check-label" for="createAccountSwitch">Generate login credentials</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="save-resident-btn">Save Resident</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Resident Modal -->
+    <div class="modal fade" id="editResidentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Resident</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-resident-form">
+                        <input type="hidden" name="id" id="edit-resident-id">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" name="name" id="edit-resident-name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Age</label>
+                                <input type="number" class="form-control" name="age" id="edit-resident-age" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" name="address" id="edit-resident-address" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Contact Number</label>
+                                <input type="tel" class="form-control" name="contact" id="edit-resident-contact" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" name="email" id="edit-resident-email">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Household ID</label>
+                                <input type="text" class="form-control" name="householdId" id="edit-resident-household">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="update-resident-btn">Update Resident</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Blotter Modal -->
+    <div class="modal fade" id="addBlotterModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Blotter Report</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-blotter-form">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Complainant</label>
+                                <input type="text" class="form-control" name="complainant" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Respondent</label>
+                                <input type="text" class="form-control" name="respondent" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Incident Type</label>
+                                <select class="form-select" name="incidentType" required>
+                                    <option value="">Select type</option>
+                                    <option value="Dispute">Dispute</option>
+                                    <option value="Theft">Theft</option>
+                                    <option value="Assault">Assault</option>
+                                    <option value="Property Damage">Property Damage</option>
+                                    <option value="Noise Complaint">Noise Complaint</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Incident</label>
+                                <input type="date" class="form-control" name="incidentDate" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Incident Location</label>
+                            <input type="text" class="form-control" name="location" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="4" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="save-blotter-btn">Save Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Blotter Modal -->
+    <div class="modal fade" id="editBlotterModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Blotter Report</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-blotter-form">
+                        <input type="hidden" name="id" id="edit-blotter-id">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Complainant</label>
+                                <input type="text" class="form-control" name="complainant" id="edit-blotter-complainant" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Respondent</label>
+                                <input type="text" class="form-control" name="respondent" id="edit-blotter-respondent" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Incident Type</label>
+                                <select class="form-select" name="incidentType" id="edit-blotter-type" required>
+                                    <option value="">Select type</option>
+                                    <option value="Dispute">Dispute</option>
+                                    <option value="Theft">Theft</option>
+                                    <option value="Assault">Assault</option>
+                                    <option value="Property Damage">Property Damage</option>
+                                    <option value="Noise Complaint">Noise Complaint</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Incident</label>
+                                <input type="date" class="form-control" name="incidentDate" id="edit-blotter-date" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Incident Location</label>
+                            <input type="text" class="form-control" name="location" id="edit-blotter-location" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" id="edit-blotter-description" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" name="status" id="edit-blotter-status" required>
+                                <option value="Open">Open</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="update-blotter-btn">Update Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Announcement Modal -->
+    <div class="modal fade" id="addAnnouncementModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Announcement</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-announcement-form">
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text" class="form-control" name="title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Content</label>
+                            <textarea class="form-control" name="content" rows="5" required></textarea>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Publication Date</label>
+                                <input type="date" class="form-control" name="pubDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="date" class="form-control" name="expiryDate">
+                                <small class="text-muted">Optional</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Important</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="important" id="importantSwitch">
+                                <label class="form-check-label" for="importantSwitch">Mark as important announcement</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="save-announcement-btn">Publish Announcement</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Announcement Modal -->
+    <div class="modal fade" id="editAnnouncementModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Announcement</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-announcement-form">
+                        <input type="hidden" name="id" id="edit-announcement-id">
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text" class="form-control" name="title" id="edit-announcement-title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Content</label>
+                            <textarea class="form-control" name="content" id="edit-announcement-content" rows="5" required></textarea>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Publication Date</label>
+                                <input type="date" class="form-control" name="pubDate" id="edit-announcement-pubdate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="date" class="form-control" name="expiryDate" id="edit-announcement-expiry">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Important</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="important" id="edit-important-switch">
+                                <label class="form-check-label" for="edit-important-switch">Mark as important announcement</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="update-announcement-btn">Update Announcement</button>
+                    <button type="button" class="btn btn-danger" id="delete-announcement-btn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Certificate Modal -->
+    <div class="modal fade" id="requestCertificateModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Request Certificate</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="request-certificate-form">
+                        <div class="mb-3">
+                            <label class="form-label">Document Type</label>
+                            <select class="form-select" name="documentType" required>
+                                <option value="">Select document type</option>
+                                <option value="Barangay Clearance">Barangay Clearance</option>
+                                <option value="Certificate of Residency">Certificate of Residency</option>
+                                <option value="Certificate of Indigency">Certificate of Indigency</option>
+                                <option value="Business Permit">Business Permit</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Purpose</label>
+                            <textarea class="form-control" name="purpose" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="submit-request-btn">Submit Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Certificate Status Modal -->
+    <div class="modal fade" id="updateCertificateModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Certificate Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="update-certificate-form">
+                        <input type="hidden" name="id" id="edit-certificate-id">
+                        <div class="mb-3">
+                            <label class="form-label">Resident</label>
+                            <input type="text" class="form-control" id="edit-certificate-resident" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Document Type</label>
+                            <input type="text" class="form-control" id="edit-certificate-type" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Purpose</label>
+                            <textarea class="form-control" id="edit-certificate-purpose" readonly rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="edit-certificate-status" required>
+                                <option value="Requested">Requested</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Released">Released</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes (Optional)</label>
+                            <textarea class="form-control" id="edit-certificate-notes" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="update-certificate-btn">Update Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
